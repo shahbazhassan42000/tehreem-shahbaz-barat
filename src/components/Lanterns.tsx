@@ -2,19 +2,37 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import { invite } from "@/lib/invite";
+import { invite, type Edition } from "@/lib/invite";
 
-const stops = [
-  { label: "The day", title: invite.weekday, detail: invite.date },
-  { label: "The hour", title: invite.time, detail: "From golden afternoon into sunset" },
-  { label: "The place", title: invite.venue.name, detail: invite.venue.address, href: invite.venue.mapsUrl },
-];
+type Stop = { label: string; title: string; name?: string; detail: string; href?: string };
+
+const { venue } = invite;
+const day: Stop = { label: "The day", title: invite.weekday, detail: invite.date };
+
+const stopsFor = (departure: Edition["departure"]): Stop[] =>
+  departure
+    ? [
+        day,
+        {
+          label: "Departure",
+          title: departure.time,
+          name: departure.name,
+          detail: departure.address,
+          href: departure.mapsUrl,
+        },
+        { label: "Arrival", title: invite.time, name: venue.name, detail: venue.address, href: venue.mapsUrl },
+      ]
+    : [
+        day,
+        { label: "The hour", title: invite.time, detail: "From golden afternoon into sunset" },
+        { label: "The place", title: venue.name, detail: venue.address, href: venue.mapsUrl },
+      ];
 
 /** Each lantern lights when it comes into view. */
-export function Lanterns() {
+export function Lanterns({ departure }: Pick<Edition, "departure">) {
   return (
     <ul className="lanterns">
-      {stops.map((stop, i) => (
+      {stopsFor(departure).map((stop, i) => (
         <motion.li
           key={stop.label}
           className="lantern"
@@ -55,9 +73,15 @@ export function Lanterns() {
           <div className="lantern-copy">
             <p className="lantern-label">{stop.label}</p>
             <h2>{stop.title}</h2>
+            {stop.name && <p className="lantern-name">{stop.name}</p>}
             <p>{stop.detail}</p>
             {stop.href && (
-              <a href={stop.href} target="_blank" rel="noreferrer">
+              <a
+                href={stop.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open ${stop.name ?? stop.title} in Google Maps`}
+              >
                 Open in Google Maps
               </a>
             )}

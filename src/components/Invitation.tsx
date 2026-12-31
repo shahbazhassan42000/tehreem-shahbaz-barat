@@ -2,16 +2,18 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { invite } from "@/lib/invite";
+import { invite, type Edition } from "@/lib/invite";
 import { AddToCalendar } from "./AddToCalendar";
+import { Contacts } from "./Contacts";
 import { Lanterns } from "./Lanterns";
 import { Palace } from "./Palace";
 import { Petals } from "./Petals";
+import { TapPetals } from "./TapPetals";
 import { Verse } from "./Verse";
 
 const VOLUME = 0.35;
 
-export function Invitation() {
+export function Invitation({ edition }: { edition: Edition }) {
   const [opened, setOpened] = useState(false);
   const [showering, setShowering] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -77,13 +79,14 @@ export function Invitation() {
         onOpened={() => setOpened(true)}
       />
       <Petals shower={showering} />
+      <TapPetals />
 
       {/* Out of reach of the keyboard until the doors open. */}
       <div inert={!opened}>
         <Verse />
 
         <section className="evening" aria-label="Day, time and place">
-          <Lanterns />
+          <Lanterns departure={edition.departure} />
         </section>
 
         <section className="closing">
@@ -96,11 +99,12 @@ export function Invitation() {
               {invite.groom.name} &amp; {invite.bride.name}
             </p>
             <div className="actions">
-              <AddToCalendar />
+              <AddToCalendar edition={edition} />
               <a className="button button-quiet" href={invite.venue.mapsUrl} target="_blank" rel="noreferrer">
                 Get directions
               </a>
             </div>
+            <Contacts contacts={edition.contacts} />
           </div>
         </section>
       </div>

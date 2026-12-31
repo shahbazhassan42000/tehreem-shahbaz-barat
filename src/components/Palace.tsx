@@ -101,10 +101,10 @@ export function Palace({ onOpen, onOpened }: { onOpen: () => void; onOpened: () 
           <div className="couple-walk">
             <Image
               ref={couple}
-              src="/images/couple.webp"
-              alt="Painting of the couple: the bride in a red and gold lehnga, red hijab and maroon niqab holding roses, the groom in an ivory sherwani with a maroon shawl"
+              src="/images/barat-couple.webp"
+              alt="Painting of the couple: the bride in a red and gold lehnga, red hijab and maroon niqab carrying a gold clutch, the groom in an ivory sherwani with a maroon shawl"
               width={1100}
-              height={1792}
+              height={1604}
               sizes="(max-aspect-ratio: 68/100) 70vw, 34vh"
               loading="eager"
             />
@@ -133,7 +133,7 @@ export function Palace({ onOpen, onOpened }: { onOpen: () => void; onOpened: () 
           </div>
         </motion.header>
 
-        {phase !== "open" && <PadlockAndPlaque />}
+        {phase !== "open" && <PadlockAndPlaque onUnlock={open} disabled={phase !== "closed"} />}
 
         <motion.div className="dusk" style={{ opacity: dusk }} aria-hidden="true" />
         <Story told={arrived} />

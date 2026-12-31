@@ -29,7 +29,7 @@ export function FlowerCurtain() {
   );
 }
 
-export function PadlockAndPlaque() {
+export function PadlockAndPlaque({ onUnlock, disabled }: { onUnlock: () => void; disabled: boolean }) {
   return (
     <div className="gate-front">
       <div className="plaque">
@@ -39,7 +39,17 @@ export function PadlockAndPlaque() {
         </p>
         <Countdown />
       </div>
-      <Padlock />
+      {/* A second way in for touch and mouse. Keyboards and screen readers use the "Open invitation" button. */}
+      <button
+        type="button"
+        className="padlock"
+        onClick={onUnlock}
+        disabled={disabled}
+        tabIndex={-1}
+        aria-hidden="true"
+      >
+        <Padlock />
+      </button>
     </div>
   );
 }
@@ -47,7 +57,7 @@ export function PadlockAndPlaque() {
 /** The key slides into the keyhole at (160, 168), turns, and the shackle springs open. */
 function Padlock() {
   return (
-    <svg className="padlock" viewBox="0 0 320 250" aria-hidden="true">
+    <svg viewBox="0 0 320 250">
       <defs>
         <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#f6dfa0" />

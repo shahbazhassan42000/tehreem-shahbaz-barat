@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { googleCalendarUrl } from "@/lib/invite";
+import { googleCalendarUrl, type Edition } from "@/lib/invite";
 
-export function AddToCalendar() {
+export function AddToCalendar({ edition }: { edition: Edition }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -40,10 +40,10 @@ export function AddToCalendar() {
         Add to calendar
       </button>
       <div className="calendar-menu" id={id} hidden={!open}>
-        <a href={googleCalendarUrl} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+        <a href={googleCalendarUrl(edition)} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
           Google Calendar
         </a>
-        <a href="/barat.ics" onClick={() => setOpen(false)}>
+        <a href={edition.calendarFile} onClick={() => setOpen(false)}>
           Apple or Outlook
         </a>
       </div>
