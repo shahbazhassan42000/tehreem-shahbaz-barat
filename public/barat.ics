@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shahbaz and Tehreem//Barat//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:barat-20270320@shahbaz-tehreem
+DTSTAMP:20261231T000000Z
+DTSTART:20270320T100000Z
+DTEND:20270320T130000Z
+SUMMARY:Barat of Shahbaz & Tehreem Fatima
+LOCATION:Sar e Rah Restaurant\, Lahore - Sheikhupura - Faisalabad Road\,
+  Mananwala
+GEO:31.5912813;73.6851582
+DESCRIPTION:You are warmly invited to the barat of Shahbaz and Tehreem 
+ Fatima.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Barat of Shahbaz & Tehreem tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
